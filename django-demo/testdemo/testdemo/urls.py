@@ -1,0 +1,43 @@
+"""
+URL configuration for testdemo project.
+
+The `urlpatterns` list routes URLs to views. For more information please see:
+    https://docs.djangoproject.com/en/5.0/topics/http/urls/
+Examples:
+Function views
+    1. Add an import:  from my_app import views
+    2. Add a URL to urlpatterns:  path('', views.home, name='home')
+Class-based views
+    1. Add an import:  from other_app.views import Home
+    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
+Including another URLconf
+    1. Import the include() function: from django.urls import include, path
+    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
+"""
+
+from django.contrib import admin
+from django.urls import path, include 
+from django.shortcuts import render, HttpResponse,redirect
+# from book import views as book_views
+# from movie import views as movie_views
+from django.urls import reverse
+from home import views
+
+# def index(request):
+#     print(reverse("book:book_test", kwargs={"book_id": 1}))  # 注意引号和参数位置
+#     return HttpResponse(reverse("book:book_test", kwargs={"book_id": 1}))
+# def home_redirect(request):
+#     default_book_id = 1  # 可以从配置或数据库获取动态值
+#     return redirect(reverse('book:book_test', kwargs={'book_id': default_book_id}))
+
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    # path('movie/', include("movie.urls")),
+    # path('book/', include("book.urls",namespace="book")),
+    # path('',index,name='index')
+        # path('', lambda request: redirect(reverse('book:book_test', kwargs={'book_id': 1})), name='home'),
+    path('', views.index, name='index'),
+    path("baidu/", views.baidu, name="baidu"),
+]
+
